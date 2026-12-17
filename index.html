@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html>
+
 <head>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='3' r='2' fill='%231a56db'/><rect x='6' y='6.5' width='4' height='9' rx='1' fill='%231a56db'/></svg>">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='3' r='2' fill='%231a56db'/><rect x='6' y='6.5' width='4' height='9' rx='1' fill='%231a56db'/></svg>">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="text-scale" content="scale">
@@ -20,6 +22,7 @@
       min-height: 100vh;
       box-sizing: border-box;
     }
+
     .card {
       background: #fff;
       border-radius: 12px;
@@ -28,22 +31,101 @@
       width: 96%;
       overflow: hidden;
     }
-    .card-header { padding: 22px 16px 14px; text-align: center; }
-    .icon { font-size: 36px; }
-    .card-header h1 { margin: 8px 0 0; font-size: 21px; color: #212121; }
-    .logo { width: 100%; max-width: 160px; height: auto; margin-bottom: 8px; }
-    .card-header { position: relative; }
-    .form-btn { position: absolute; top: 8px; left: 8px; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #1565c0; background: #fff; border: 1px solid #1565c0; border-radius: 8px; text-decoration: none; }
-    .form-btn:hover { opacity: 0.85; }
-    .card-body { padding: 16px 14px; color: #555; font-size: 15px; line-height: 1.5; }
-    .card-footer { padding: 14px 14px 22px; text-align: center; border-top: 1px solid #eee; }
-    .ready .card-header, .loading .card-header, .info .card-header { background: #e3f2fd; }
-    .ready .icon, .loading .icon, .info .icon { color: #1565c0; }
-    .success .card-header { background: #e8f5e9; }
-    .success .icon { color: #2e7d32; }
-    .fail .card-header { background: #fce4ec; }
-    .fail .icon { color: #c62828; }
-    .message { font-size: 16px; text-align: center; margin: 0 0 8px; white-space: pre-line; }
+
+    .card-header {
+      padding: 22px 16px 14px;
+      text-align: center;
+    }
+
+    .icon {
+      font-size: 36px;
+    }
+
+    .card-header h1 {
+      margin: 8px 0 0;
+      font-size: 21px;
+      color: #212121;
+    }
+
+    .logo {
+      width: 100%;
+      max-width: 160px;
+      height: auto;
+      margin-bottom: 8px;
+    }
+
+    .card-header {
+      position: relative;
+    }
+
+    .form-btn {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      color: #1565c0;
+      background: #fff;
+      border: 1px solid #1565c0;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+
+    .form-btn:hover {
+      opacity: 0.85;
+    }
+
+    .card-body {
+      padding: 16px 14px;
+      color: #555;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .card-footer {
+      padding: 14px 14px 22px;
+      text-align: center;
+      border-top: 1px solid #eee;
+    }
+
+    .ready .card-header,
+    .loading .card-header,
+    .info .card-header {
+      background: #e3f2fd;
+    }
+
+    .ready .icon,
+    .loading .icon,
+    .info .icon {
+      color: #1565c0;
+    }
+
+    .success .card-header {
+      background: #e8f5e9;
+    }
+
+    .success .icon {
+      color: #2e7d32;
+    }
+
+    .fail .card-header {
+      background: #fce4ec;
+    }
+
+    .fail .icon {
+      color: #c62828;
+    }
+
+    .message {
+      font-size: 16px;
+      text-align: center;
+      margin: 0 0 8px;
+      white-space: pre-line;
+    }
+
     .btn {
       display: inline-block;
       padding: 12px 28px;
@@ -55,14 +137,34 @@
       cursor: pointer;
       font-family: inherit;
     }
-    .btn:hover { opacity: 0.85; }
-    .btn:disabled { opacity: 0.45; cursor: default; }
-    .btn:focus-visible, input:focus-visible, a:focus-visible {
+
+    .btn:hover {
+      opacity: 0.85;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    .btn:focus-visible,
+    input:focus-visible,
+    a:focus-visible {
       outline: 3px solid #90caf9;
       outline-offset: 2px;
     }
-    .btn-secondary { background: #9e9e9e; margin-right: 8px; }
-    .btn-outline { background: #fff; color: #1565c0; border: 1px solid #1565c0; }
+
+    .btn-secondary {
+      background: #9e9e9e;
+      margin-right: 8px;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: #1565c0;
+      border: 1px solid #1565c0;
+    }
+
     .spinner {
       display: inline-block;
       width: 40px;
@@ -72,7 +174,13 @@
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
     }
-    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
     .toolbar {
       display: flex;
       align-items: center;
@@ -81,23 +189,34 @@
       flex-wrap: wrap;
       font-size: 14px;
     }
+
     .toolbar strong {
       color: #212121;
     }
+
     .tb-left {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 4px 16px;
     }
+
     .btn-sm {
       padding: 6px 14px;
       font-size: 14px;
     }
+
     #toggleAllBtn {
-      margin-left: auto;   /* stays on the right, also when the toolbar wraps */
+      margin-left: auto;
+      /* stays on the right, also when the toolbar wraps */
     }
-    .counts { font-size: 14px; color: #555; margin: 8px 0 12px; }
+
+    .counts {
+      font-size: 14px;
+      color: #555;
+      margin: 8px 0 12px;
+    }
+
     .item {
       border: 1px solid #e0e0e0;
       border-left: 6px solid var(--gc, #e0e0e0);
@@ -106,8 +225,17 @@
       margin-bottom: 12px;
       position: relative;
     }
-    .item.disabled { background: #fafafa; color: #9e9e9e; }
-    .item.disabled .cs-tab, .item.disabled .chip { opacity: .55; }
+
+    .item.disabled {
+      background: #fafafa;
+      color: #9e9e9e;
+    }
+
+    .item.disabled .cs-tab,
+    .item.disabled .chip {
+      opacity: .55;
+    }
+
     .cs-tab {
       position: absolute;
       top: 0;
@@ -121,6 +249,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+
     .cs-tab span {
       display: block;
       font-size: 9px;
@@ -128,15 +257,41 @@
       letter-spacing: .04em;
       opacity: .85;
     }
-    .item-head { display: flex; flex-direction: column; gap: 2px; }
-    .soldto { font-size: 16px; font-weight: 600; color: #212121; }
-    .item.disabled .soldto { color: #9e9e9e; }
-    .city { font-size: 14px; }
-    .item-name { font-size: 17px; font-weight: 600; color: #212121; }
-    .item.disabled .item-name { color: #9e9e9e; }
+
+    .item-head {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .soldto {
+      font-size: 16px;
+      font-weight: 600;
+      color: #212121;
+    }
+
+    .item.disabled .soldto {
+      color: #9e9e9e;
+    }
+
+    .city {
+      font-size: 14px;
+    }
+
+    .item-name {
+      font-size: 17px;
+      font-weight: 600;
+      color: #212121;
+    }
+
+    .item.disabled .item-name {
+      color: #9e9e9e;
+    }
+
     .item-name a {
       color: inherit;
     }
+
     .nv-icon {
       width: 1em;
       height: 1em;
@@ -148,6 +303,7 @@
       stroke-linecap: round;
       stroke-linejoin: round;
     }
+
     .caret {
       position: absolute;
       top: 4px;
@@ -165,6 +321,7 @@
       justify-content: center;
       transition: transform .15s;
     }
+
     .caret::before {
       content: "";
       display: block;
@@ -174,31 +331,38 @@
       border-bottom: 2px solid currentColor;
       transform: translateY(-2px) rotate(45deg);
     }
+
     .caret:hover {
       background: #eeeeee;
     }
+
     .caret:focus-visible {
       outline: 3px solid #90caf9;
       outline-offset: 2px;
     }
+
     .item.collapsed .caret {
       transform: rotate(-90deg);
     }
+
     .item.collapsed .item-body {
       display: none;
     }
+
     .label {
       color: #9e9e9e;
       display: block;
       font-size: 11px;
       text-transform: uppercase;
     }
+
     .chips {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 6px 12px;
       margin-top: 10px;
     }
+
     .chip {
       display: inline-block;
       font-size: 12px;
@@ -208,6 +372,7 @@
       background: #c4c4c4;
       color: #212121;
     }
+
     .vals {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -216,10 +381,29 @@
       margin-top: 10px;
       word-break: break-word;
     }
-    .vals .wide { grid-column: 1 / -1; }
-    .vals a { color: #1565c0; }
-    .notes { font-size: 14px; margin-top: 10px; white-space: pre-wrap; word-break: break-word; }
-    .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 6px; margin-top: 12px; }
+
+    .vals .wide {
+      grid-column: 1 / -1;
+    }
+
+    .vals a {
+      color: #1565c0;
+    }
+
+    .notes {
+      font-size: 14px;
+      margin-top: 10px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+      gap: 6px;
+      margin-top: 12px;
+    }
+
     .choices label {
       border: 1px solid #ccc;
       border-radius: 6px;
@@ -229,12 +413,36 @@
       user-select: none;
       text-align: center;
     }
-    .choices input { margin: 0 6px 0 0; }
-    .choices label.on-approve { background: #e8f5e9; border-color: #2e7d32; }
-    .choices label.on-issue { background: #fce4ec; border-color: #c62828; }
-    .note { font-size: 13px; margin-top: 10px; color: #616161; }
-    .note.warn { color: #ad1457; }
-    .bulk { text-align: center; margin: 4px 0 4px; }
+
+    .choices input {
+      margin: 0 6px 0 0;
+    }
+
+    .choices label.on-approve {
+      background: #e8f5e9;
+      border-color: #2e7d32;
+    }
+
+    .choices label.on-issue {
+      background: #fce4ec;
+      border-color: #c62828;
+    }
+
+    .note {
+      font-size: 13px;
+      margin-top: 10px;
+      color: #616161;
+    }
+
+    .note.warn {
+      color: #ad1457;
+    }
+
+    .bulk {
+      text-align: center;
+      margin: 4px 0 4px;
+    }
+
     .result-row {
       border-left: 4px solid #9e9e9e;
       padding: 8px 12px;
@@ -243,10 +451,23 @@
       border-radius: 4px;
       font-size: 14px;
     }
-    .result-row.ok { border-color: #2e7d32; }
-    .result-row.partial { border-color: #ef6c00; }
-    .result-row.failed { border-color: #c62828; }
-    .result-row.skipped { border-color: #9e9e9e; }
+
+    .result-row.ok {
+      border-color: #2e7d32;
+    }
+
+    .result-row.partial {
+      border-color: #ef6c00;
+    }
+
+    .result-row.failed {
+      border-color: #c62828;
+    }
+
+    .result-row.skipped {
+      border-color: #9e9e9e;
+    }
+
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -257,7 +478,11 @@
       overflow-y: auto;
       z-index: 1000;
     }
-    .modal-overlay.open { display: flex; }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
     .modal {
       background: #fff;
       border-radius: 12px;
@@ -266,6 +491,7 @@
       margin: 24px auto;
       box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
     }
+
     .modal h2 {
       margin: 0;
       padding: 16px 20px;
@@ -273,11 +499,34 @@
       color: #212121;
       border-bottom: 1px solid #eee;
     }
-    .modal-body { padding: 14px 20px; font-size: 14px; color: #444; line-height: 1.5; }
-    .modal-body ul { margin: 6px 0 12px; padding-left: 20px; }
-    .modal-footer { padding: 12px 20px 16px; text-align: right; border-top: 1px solid #eee; }
-    .modal-footer .btn { font-size: 15px; padding: 10px 22px; }
-    .hidden { display: none !important; }
+
+    .modal-body {
+      padding: 14px 20px;
+      font-size: 14px;
+      color: #444;
+      line-height: 1.5;
+    }
+
+    .modal-body ul {
+      margin: 6px 0 12px;
+      padding-left: 20px;
+    }
+
+    .modal-footer {
+      padding: 12px 20px 16px;
+      text-align: right;
+      border-top: 1px solid #eee;
+    }
+
+    .modal-footer .btn {
+      font-size: 15px;
+      padding: 10px 22px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
     .section-head {
       border-top: 4px solid #212121;
       margin: 24px 0 12px;
@@ -286,11 +535,13 @@
       font-weight: 700;
       color: #212121;
     }
+
     .section-head:first-child {
       border-top: none;
       margin-top: 0;
       padding-top: 0;
     }
+
     .section-head {
       display: flex;
       align-items: center;
@@ -298,10 +549,16 @@
       gap: 8px;
       flex-wrap: wrap;
     }
+
     .section-head .btn-sm {
       font-weight: 400;
     }
-    .paired { font-size: 14px; margin-top: 2px; }
+
+    .paired {
+      font-size: 14px;
+      margin-top: 2px;
+    }
+
     .banner {
       background: #fff8e1;
       border: 1px solid #ffe082;
@@ -312,107 +569,235 @@
       text-align: center;
       margin-bottom: 12px;
     }
+
     /* ---------- Phone text scaling (follows the phone's text-size setting) ---------- */
     @media (max-width: 699px) {
-      :root { --u: 0.0625rem; }   /* 1px at default size; grows with Android text size */
-      @supports (font: -apple-system-body) and (-webkit-touch-callout: none) {
-        html { font: -apple-system-body; }   /* iOS Text Size setting */
-        :root { --u: calc(1rem / 17); }      /* iOS default is 17px, so 1px at default */
-        body { font-family: "Segoe UI", Arial, sans-serif; }
+      :root {
+        --u: 0.0625rem;
       }
-      .icon { font-size: calc(36 * var(--u)); }
-      .card-header h1 { font-size: calc(21 * var(--u)); }
-      .card-body { font-size: calc(15 * var(--u)); }
-      .message { font-size: calc(16 * var(--u)); }
-      .btn { font-size: calc(16 * var(--u)); }
-      .toolbar { font-size: calc(14 * var(--u)); }
-      .counts { font-size: calc(14 * var(--u)); }
-      .item { padding-top: calc(10 * var(--u)); }
-      .cs-tab { font-size: calc(12 * var(--u)); }
-      .cs-tab span { font-size: calc(9 * var(--u)); }
-      .soldto { font-size: calc(16 * var(--u)); }
-      .city { font-size: calc(14 * var(--u)); }
-      .paired { font-size: calc(14 * var(--u)); }
+
+      /* 1px at default size; grows with Android text size */
+      @supports (font: -apple-system-body) and (-webkit-touch-callout: none) {
+        html {
+          font: -apple-system-body;
+        }
+
+        /* iOS Text Size setting */
+        :root {
+          --u: calc(1rem / 17);
+        }
+
+        /* iOS default is 17px, so 1px at default */
+        body {
+          font-family: "Segoe UI", Arial, sans-serif;
+        }
+      }
+
+      .icon {
+        font-size: calc(36 * var(--u));
+      }
+
+      .card-header h1 {
+        font-size: calc(21 * var(--u));
+      }
+
+      .card-body {
+        font-size: calc(15 * var(--u));
+      }
+
+      .message {
+        font-size: calc(16 * var(--u));
+      }
+
+      .btn {
+        font-size: calc(16 * var(--u));
+      }
+
+      .toolbar {
+        font-size: calc(14 * var(--u));
+      }
+
+      .counts {
+        font-size: calc(14 * var(--u));
+      }
+
+      .item {
+        padding-top: calc(10 * var(--u));
+      }
+
+      .cs-tab {
+        font-size: calc(12 * var(--u));
+      }
+
+      .cs-tab span {
+        font-size: calc(9 * var(--u));
+      }
+
+      .soldto {
+        font-size: calc(16 * var(--u));
+      }
+
+      .city {
+        font-size: calc(14 * var(--u));
+      }
+
+      .paired {
+        font-size: calc(14 * var(--u));
+      }
+
       .item-name {
         font-size: calc(17 * var(--u));
         padding-right: calc(110 * var(--u));
       }
+
       .caret {
         top: calc(5 * var(--u));
         left: 4px;
         width: calc(34 * var(--u));
         height: calc(34 * var(--u));
       }
+
       .caret::before {
         width: calc(10 * var(--u));
         height: calc(10 * var(--u));
         border-right-width: calc(2.5 * var(--u));
         border-bottom-width: calc(2.5 * var(--u));
       }
-      .item.has-caret .item-head {padding-left: calc(28 * var(--u));}
 
-      .label { font-size: calc(11 * var(--u)); }
-      .chip { font-size: calc(12 * var(--u)); }
-      .vals { font-size: calc(14 * var(--u)); }
-      .notes { font-size: calc(14 * var(--u)); }
-      .choices { grid-template-columns: repeat(auto-fit, minmax(calc(90 * var(--u)), 1fr)); }
-      .choices label { font-size: calc(15 * var(--u)); }
-      .note { font-size: calc(13 * var(--u)); }
-      .result-row { font-size: calc(14 * var(--u)); }
-      .modal h2 { font-size: calc(18 * var(--u)); }
-      .modal-body { font-size: calc(14 * var(--u)); }
-      .modal-footer .btn { font-size: calc(15 * var(--u)); }
-      .section-head { font-size: calc(18 * var(--u)); }
-      .banner {font-size: calc(14 * var(--u)); }
-      .btn-sm {font-size: calc(14 * var(--u)); }
+      .item.has-caret .item-head {
+        padding-left: calc(28 * var(--u));
+      }
+
+      .label {
+        font-size: calc(11 * var(--u));
+      }
+
+      .chip {
+        font-size: calc(12 * var(--u));
+      }
+
+      .vals {
+        font-size: calc(14 * var(--u));
+      }
+
+      .notes {
+        font-size: calc(14 * var(--u));
+      }
+
+      .choices {
+        grid-template-columns: repeat(auto-fit, minmax(calc(90 * var(--u)), 1fr));
+      }
+
+      .choices label {
+        font-size: calc(15 * var(--u));
+      }
+
+      .note {
+        font-size: calc(13 * var(--u));
+      }
+
+      .result-row {
+        font-size: calc(14 * var(--u));
+      }
+
+      .modal h2 {
+        font-size: calc(18 * var(--u));
+      }
+
+      .modal-body {
+        font-size: calc(14 * var(--u));
+      }
+
+      .modal-footer .btn {
+        font-size: calc(15 * var(--u));
+      }
+
+      .section-head {
+        font-size: calc(18 * var(--u));
+      }
+
+      .banner {
+        font-size: calc(14 * var(--u));
+      }
+
+      .btn-sm {
+        font-size: calc(14 * var(--u));
+      }
     }
+
     @media (min-width: 700px) {
-      body { padding: 24px 0; }
-      .card-body { padding: 20px 24px; }
-      .item { padding: 12px 14px; }
+      body {
+        padding: 24px 0;
+      }
+
+      .card-body {
+        padding: 20px 24px;
+      }
+
+      .item {
+        padding: 12px 14px;
+      }
+
       .item-head {
         padding-right: 200px;
       }
+
       .item.has-caret .item-head {
         padding-left: 34px;
       }
+
       .caret {
         top: 8px;
         left: 8px;
       }
-      .cs-tab { max-width: 200px; }
-      .chips { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .vals { grid-template-columns: repeat(4, minmax(0, 1fr)); font-size: 13px; }
-      .vals .wide { grid-column: span 2; }
-      .notes { font-size: 13px; }
-      .choices { display: flex; flex-wrap: wrap; }
-      .choices label { padding: 6px 12px; font-size: 14px; }
+
+      .cs-tab {
+        max-width: 200px;
+      }
+
+      .chips {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .vals {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        font-size: 13px;
+      }
+
+      .vals .wide {
+        grid-column: span 2;
+      }
+
+      .notes {
+        font-size: 13px;
+      }
+
+      .choices {
+        display: flex;
+        flex-wrap: wrap;
+      }
+
+      .choices label {
+        padding: 6px 12px;
+        font-size: 14px;
+      }
     }
   </style>
 </head>
+
 <body>
   <div class="card loading" id="card">
     <div class="card-header">
-        <a class="form-btn hidden" id="formBtn" href="#" target="_blank" rel="noopener noreferrer"
-          aria-label="Submit a CI" title="Submit a CI">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="32"
-            height="32"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7" />
-            <path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3" />
-            <path d="M9.7 17l4.6 0" />
-          </svg>
-        </a>
+      <a class="form-btn hidden" id="formBtn" href="#" target="_blank" rel="noopener noreferrer"
+        aria-label="Submit a CI" title="Submit a CI">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+          focusable="false">
+          <path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7" />
+          <path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3" />
+          <path d="M9.7 17l4.6 0" />
+        </svg>
+      </a>
       <!-- PASTE LOGO SVG HERE -->
       <div class="icon" id="icon">
         <div class="spinner"></div>
@@ -428,8 +813,8 @@
             <div>Tech: <strong id="techName"></strong></div>
             <div id="weekOfBox">Week of: <strong id="weekOf"></strong></div>
           </div>
-            <!-- <button type="button" class="btn btn-outline btn-sm" id="toggleAllBtn" aria-controls="itemList">Collapse All</button> -->
-            <!-- Created by ensureToggleAllBtn() in the interactive phase only -->
+          <!-- <button type="button" class="btn btn-outline btn-sm" id="toggleAllBtn" aria-controls="itemList">Collapse All</button> -->
+          <!-- Created by ensureToggleAllBtn() in the interactive phase only -->
         </div>
         <p class="counts" id="counts" aria-live="polite"></p>
         <div id="itemList"></div>
@@ -499,7 +884,7 @@
     ];
 
     var NOTE_COLS = ["text_mkzvy6d3", "long_text_mm2cz7x7", "long_text_mm1tfndn"];
-    
+
     // Individual fields in this list are hidden when blank.
     // Other fields in the same row remain visible.
     var HIDE_FIELD_IF_BLANK = [
@@ -617,7 +1002,7 @@
     // Address -> map search link (opens the Maps app on most phones); "-" when blank
     function mapNode(t) {
       var raw = String(t || "").trim();
-      if(!raw) return document.createTextNode("-");
+      if (!raw) return document.createTextNode("-");
       return link(raw, "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(raw));
     }
     // Doc-with-plus icon for cards that link to New Tech Visit (Tech Visit column is blank)
@@ -716,7 +1101,8 @@
 
     // ---------- Render ----------
     function optionsFor(it) {
-      if (it.techApproved === ISSUE) return [["approve", "Approve"]];
+      // if (it.techApproved === ISSUE) return [["approve", "Approve"]];
+      if (it.mine === "Issue") return [["approve", "Approve"]];   // this tech marked Issue: can only change to Approve
       return [["issue", "Issue"], ["approve", "Approve"]];
     }
 
@@ -772,7 +1158,8 @@
       // Interactive: Approved items are greyed out. View-only: Order Status = Reported items are greyed out.
       var disabled = readOnly
         ? ((f[ORDER_STATUS_COL] || {}).text === REPORTED)
-        : !!it.approved;
+        // : !!it.approved;
+        : !!it.done;   // order Approved, or this tech already approved
       var item = el("div", "item" + (disabled ? " disabled" : ""));
       item.setAttribute("data-id", it.id);
       if (sec !== undefined) item.setAttribute("data-sec", sec);
@@ -831,13 +1218,13 @@
         var vals = el("div", "vals");
         row.forEach(function (id) {
           var x = f[id]; if (!x) return;
-        
+
           // Skip this individual field when it is configured to hide if blank.
           if (
             HIDE_FIELD_IF_BLANK.indexOf(id) !== -1 &&
             !String(x.text || "").trim()
           ) return;
-        
+
           var d = el("div", WIDE_COLS.indexOf(id) !== -1 ? "wide" : "");
           d.appendChild(el("span", "label", x.title));
           if (x.type === "status") {
@@ -847,7 +1234,7 @@
           }
           else if (x.type === "link" && x.url) d.appendChild(link(x.text || x.url, x.url));
           else if (x.type === "phone") d.appendChild(phoneNode(x.text));
-          else if (MAP_COLS.indexOf(id) !== -1) d.appendChild(mapNode(x.text)); 
+          else if (MAP_COLS.indexOf(id) !== -1) d.appendChild(mapNode(x.text));
           else d.appendChild(document.createTextNode(dash(x.text)));
           vals.appendChild(d);
         });
@@ -891,7 +1278,7 @@
               delete choices[it.id];
             } else {
               choices[it.id] = o[0];
-                if (o[0] === "approve") setCollapsed(item, it.id, true);
+              if (o[0] === "approve") setCollapsed(item, it.id, true);
             }
             refreshChoiceStyles(ch);
             updateReviewBtn();
@@ -943,7 +1330,8 @@
       });
     }
 
-    function available() { return data.items.filter(function (it) { return !it.approved; }); }
+    // function available() { return data.items.filter(function (it) { return !it.approved; }); }
+    function available() { return data.items.filter(function (it) { return !it.done; }); }
     function picked(kind) { return available().filter(function (it) { return choices[it.id] === kind; }); }
     function selected() { return picked("approve").concat(picked("issue")); }
 
@@ -954,14 +1342,18 @@
     }
     function updateReviewBtn() {
       $("reviewBtn").disabled = busy || selected().length === 0;
+      // $("approveAllBtn").disabled = busy ||
+      //   available().filter(function (it) { return it.techApproved === NOT_YET; }).length === 0;
       $("approveAllBtn").disabled = busy ||
-        available().filter(function (it) { return it.techApproved === NOT_YET; }).length === 0;
+        available().filter(function (it) { return !it.mine && it.techApproved !== ISSUE; }).length === 0;
       updateCounts();
     }
     // Approve All: Not Yet items only (Issue items are not changed)
+    // Approve All: items this tech has not answered, except Issue items
     function approveAll() {
       available().forEach(function (it) {
-        if (it.techApproved === NOT_YET) { choices[it.id] = "approve"; collapsed[it.id] = true; }
+        // if (it.techApproved === NOT_YET) { choices[it.id] = "approve"; collapsed[it.id] = true; }
+        if (!it.mine && it.techApproved !== ISSUE) { choices[it.id] = "approve"; collapsed[it.id] = true; }
       });
       renderItems();
       updateReviewBtn();
@@ -983,9 +1375,12 @@
       var body = $("confirmBody");
       body.textContent = "";
       body.appendChild(el("div", null, "Tech: " + data.tech));
-      addList(body, "Set Tech Approved to Approved", picked("approve"));
-      addList(body, "Set Tech Approved to Issue", picked("issue"));
-      body.appendChild(el("div", "note", "Approved is final and cannot be changed from this page."));
+      // addList(body, "Set Tech Approved to Approved", picked("approve"));
+      // addList(body, "Set Tech Approved to Issue", picked("issue"));
+      // body.appendChild(el("div", "note", "Approved is final and cannot be changed from this page."));
+      addList(body, "Approve", picked("approve"));
+      addList(body, "Mark Issue", picked("issue"));
+      body.appendChild(el("div", "note", "Your Approve is final. Tech Approved becomes Approved only after every assigned tech approves."));
       $("confirmModal").classList.add("open");
       $("submitBtn").focus();
     }
@@ -1029,7 +1424,7 @@
     // ---------- Init ----------
     (function init() {
       $("approveAllBtn").addEventListener("click", approveAll);
-// $("toggleAllBtn").addEventListener("click", function () { toggleCards(); });   // wired in ensureToggleAllBtn()
+      // $("toggleAllBtn").addEventListener("click", function () { toggleCards(); });   // wired in ensureToggleAllBtn()
       $("reviewBtn").addEventListener("click", openConfirm);
       $("cancelBtn").addEventListener("click", closeConfirm);
       $("submitBtn").addEventListener("click", submit);
@@ -1041,4 +1436,5 @@
     })();
   </script>
 </body>
+
 </html>
