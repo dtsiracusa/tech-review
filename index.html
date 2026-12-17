@@ -438,6 +438,42 @@
       color: #ad1457;
     }
 
+    .check-btn {
+      width: 100%;
+      font-size: 15px;
+      padding: 10px 8px;
+    }
+
+    .check-btn.check-done {
+      background: #e8f5e9;
+      color: #2e7d32;
+      border-color: #2e7d32;
+    }
+
+    .check-row {
+      margin-top: 10px;
+    }
+
+    .check-list label {
+      display: block;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin: 8px 0;
+      font-size: 15px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-list input {
+      margin: 0 8px 0 0;
+    }
+
+    .check-list label.on {
+      background: #e8f5e9;
+      border-color: #2e7d32;
+    }
+
     .bulk {
       text-align: center;
       margin: 4px 0 4px;
@@ -818,9 +854,11 @@
         </div>
         <p class="counts" id="counts" aria-live="polite"></p>
         <div id="itemList"></div>
-        <div class="bulk">
-          <button type="button" class="btn btn-outline" id="approveAllBtn">Approve All</button>
-        </div>
+        <!-- Approve All removed (checklist change)
+                <div class="bulk">
+                  <button type="button" class="btn btn-outline" id="approveAllBtn">Approve All</button>
+                </div>
+                -->
       </div>
       <div id="results" class="hidden"></div>
     </div>
@@ -841,6 +879,17 @@
     </div>
   </div>
 
+  <div class="modal-overlay" id="checkModal" role="dialog" aria-modal="true" aria-labelledby="checkTitle">
+    <div class="modal">
+      <h2 id="checkTitle">Checklist</h2>
+      <div class="modal-body" id="checkBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="checkCloseBtn">Close</button>
+        <button type="button" class="btn" id="checkSubmitBtn">Submit</button>
+      </div>
+    </div>
+  </div>
+  
   <script>
     // UPDATE THIS to the Tech Review Apps Script deployment URL (/exec).
     var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz50CyFp7_A2fWJkc7Ozt6hu1P_NtpawArC-xUhF23vkKSl601wZxFXbcLlUoXK0WbzrQ/exec";
@@ -910,12 +959,34 @@
 
     var APPROVED = "Approved", ISSUE = "Issue", NOT_YET = "Not Yet";
 
+    // Checklist by Parts Ready label: [key, question]. Keys must match CHECK_LABELS in Code.gs.
+    var CHECK_RACKS = [
+      ["racks", "Did you check the racks?"],
+      ["wc", "Did you check the Warranty Cell?"],
+      ["kris", "Did you talk with Kris?"]
+    ];
+    var CHECKLISTS = {
+      "New Haven Racks": CHECK_RACKS,
+      "WC New Haven": CHECK_RACKS,
+      "Archbold Racks": CHECK_RACKS,
+      "No parts needed": CHECK_RACKS,
+      "Van Stock": CHECK_RACKS,
+      "Shipped": [
+        ["kris", "Did you check with Kris?"],
+        ["carrier", "Did you check with the carrier?"]
+      ]
+    };
+    // Any other Parts Ready label, including blank
+    var CHECK_DEFAULT = CHECK_RACKS.concat([["carrier", "Did you check with the carrier?"]]);
+
     var KEY = new URLSearchParams(window.location.search).get("k") || "";
     var SESSION = "S" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
     var data = null;      // last load response
     var choices = {};     // itemId -> "leave" | "approve" | "issue"
     var collapsed = {};   // itemId -> true when the card is collapsed
     var busy = false;
+    var checks = {};      // itemId -> { marks:{key:bool}, submitted:bool, saved:"sig", status:"text" }
+    var checkOpen = null; // item open in the checklist pop-up
 
     var $ = function (id) { return document.getElementById(id); };
 
@@ -1065,7 +1136,7 @@
         collapsed = {};
         $("techName").textContent = res.tech;
         $("weekOfBox").classList.add("hidden");
-        $("approveAllBtn").classList.add("hidden");
+        //$("approveAllBtn").classList.add("hidden");
         $("banner").textContent = "View only \u2014 the next review opens " + res.nextOpenText + ".";
         $("banner").classList.remove("hidden");
         // setState("info", "\u2139", "Tech Review", "");
@@ -1083,16 +1154,20 @@
       $("techName").textContent = res.tech;
       $("weekOf").textContent = res.weekOfText;
       $("weekOfBox").classList.remove("hidden");
-      $("approveAllBtn").classList.remove("hidden");
+      //$("approveAllBtn").classList.remove("hidden");
       $("banner").classList.add("hidden");
       if (!res.items.length) {
         setState("info", "\u2139", "Tech Review",
           res.tech + "\nYou have no jobs for the week of " + res.weekOfText + ".");
         return;
       }
+      // setState("ready", "&#128203;", "Tech Review",
+      //   "Review each job for the week of " + res.weekOfText + ". Choose Approve or Issue, " +
+      //   "then select Review & Confirm. This review closes " + res.closesText + ".");
       setState("ready", "&#128203;", "Tech Review",
         "Review each job for the week of " + res.weekOfText + ". Choose Approve or Issue, " +
-        "then select Review & Confirm. This review closes " + res.closesText + ".");
+        "then select Review & Confirm. Use Checklist to record your parts checks. " +
+        "This review closes " + res.closesText + ".");
       renderItems();
       $("review").classList.remove("hidden");
       $("reviewBtn").classList.remove("hidden");
@@ -1261,6 +1336,7 @@
         if (it.note) item.appendChild(el("div", "note", it.note));
       } else if (disabled) {
         item.appendChild(el("div", "note", it.note || "Already Approved."));
+        item.appendChild(checkRow(it));
       } else {
         if (it.note) item.appendChild(el("div", "note warn", it.note));
         var ch = el("div", "choices");
@@ -1289,6 +1365,7 @@
         });
         refreshChoiceStyles(ch);
         item.appendChild(ch);
+        item.appendChild(checkRow(it));
       }
       return item;
     }
@@ -1344,19 +1421,135 @@
       $("reviewBtn").disabled = busy || selected().length === 0;
       // $("approveAllBtn").disabled = busy ||
       //   available().filter(function (it) { return it.techApproved === NOT_YET; }).length === 0;
-      $("approveAllBtn").disabled = busy ||
-        available().filter(function (it) { return !it.mine && it.techApproved !== ISSUE; }).length === 0;
+      //$("approveAllBtn").disabled = busy ||
+        //available().filter(function (it) { return !it.mine && it.techApproved !== ISSUE; }).length === 0;
       updateCounts();
     }
     // Approve All: Not Yet items only (Issue items are not changed)
     // Approve All: items this tech has not answered, except Issue items
-    function approveAll() {
-      available().forEach(function (it) {
-        // if (it.techApproved === NOT_YET) { choices[it.id] = "approve"; collapsed[it.id] = true; }
-        if (!it.mine && it.techApproved !== ISSUE) { choices[it.id] = "approve"; collapsed[it.id] = true; }
+    // Approve All removed (checklist change)
+    // function approveAll() {
+    //   available().forEach(function (it) {
+    //     // if (it.techApproved === NOT_YET) { choices[it.id] = "approve"; collapsed[it.id] = true; }
+    //     if (!it.mine && it.techApproved !== ISSUE) { choices[it.id] = "approve"; collapsed[it.id] = true; }
+    //   });
+    //   renderItems();
+    //   updateReviewBtn();
+    // }
+
+    // ---------- Checklist ----------
+    function checkSig(c) {
+      return Object.keys(c.marks).sort().map(function (k) { return k + ":" + (c.marks[k] ? 1 : 0); }).join(",");
+    }
+    function initChecks() {
+      checks = {};
+      (data.items || []).forEach(function (it) {
+        var s = it.check;
+        var c = { marks: {}, submitted: !!(s && s.submitted), saved: "", status: "" };
+        if (s) {
+          Object.keys(s.marks || {}).forEach(function (k) { c.marks[k] = !!s.marks[k]; });
+          c.status = (s.submitted ? "Submitted " : "Draft saved ") + s.at;
+        }
+        checks[it.id] = c;
       });
-      renderItems();
-      updateReviewBtn();
+    }
+    function checklistFor(it) {
+      var p = (fieldMap(it)[PARTS_COL] || {}).text || "";
+      return CHECKLISTS[p] || CHECK_DEFAULT;
+    }
+    function checkRow(it) {
+      var c = checks[it.id];
+      var row = el("div", "check-row");
+      var b = el("button", "btn btn-outline check-btn" + (c.submitted ? " check-done" : ""), "Checklist");
+      b.type = "button";
+      b.setAttribute("data-check", it.id);
+      b.addEventListener("click", function () { openCheck(it); });
+      row.appendChild(b);
+      var s = el("div", "note", c.status);
+      s.setAttribute("data-check-status", it.id);
+      s.setAttribute("aria-live", "polite");
+      if (!c.status) s.classList.add("hidden");
+      row.appendChild(s);
+      return row;
+    }
+    function refreshCheckRow(id) {
+      var c = checks[id];
+      var b = document.querySelector('[data-check="' + id + '"]');
+      var s = document.querySelector('[data-check-status="' + id + '"]');
+      if (b) b.classList.toggle("check-done", c.submitted);
+      if (s) { s.textContent = c.status; s.classList.toggle("hidden", !c.status); s.classList.toggle("warn", /fail/i.test(c.status)); }
+    }
+    function openCheck(it) {
+      checkOpen = it;
+      var c = checks[it.id];
+      var list = checklistFor(it);
+      list.forEach(function (q) { if (!(q[0] in c.marks)) c.marks[q[0]] = false; });
+      // Only the keys in this list are saved (Parts Ready may have changed since the last save)
+      Object.keys(c.marks).forEach(function (k) {
+        if (!list.some(function (q) { return q[0] === k; })) delete c.marks[k];
+      });
+      // First open: the starting state counts as saved, so closing without a change does not write
+      if (!c.saved) c.saved = checkSig(c);
+      var body = $("checkBody");
+      body.textContent = "";
+      var f = fieldMap(it);
+      var pr = f[PARTS_COL] || {};
+      var top = el("div", null);
+      top.appendChild(el("span", "label", "Parts Ready "));
+      var chip = el("span", "chip", dash(pr.text));
+      if (pr.text && validHex(pr.color)) { chip.style.background = pr.color; chip.style.color = textOn(pr.color); }
+      top.appendChild(chip);
+      body.appendChild(top);
+      var sold = f[SOLD_TO_COL] && f[SOLD_TO_COL].text;
+      body.appendChild(el("div", "note", it.name + (sold ? " \u2014 " + sold : "")));
+      var box = el("div", "check-list");
+      list.forEach(function (q) {
+        var lab = el("label", c.marks[q[0]] ? "on" : "");
+        var cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = !!c.marks[q[0]];
+        cb.addEventListener("change", function () {
+          c.marks[q[0]] = cb.checked;
+          lab.classList.toggle("on", cb.checked);
+        });
+        lab.appendChild(cb);
+        lab.appendChild(document.createTextNode(q[1]));
+        box.appendChild(lab);
+      });
+      body.appendChild(box);
+      body.appendChild(el("div", "note", c.submitted
+        ? "Submitted. You can still change it until the review closes."
+        : "Your answers are saved when you close this window. Select Submit when you are done."));
+      $("checkModal").classList.add("open");
+      $("checkSubmitBtn").focus();
+    }
+    // Close: save only when something changed. Submit: always save as Submitted.
+    function closeCheck(submit) {
+      var it = checkOpen;
+      $("checkModal").classList.remove("open");
+      checkOpen = null;
+      if (!it) return;
+      var c = checks[it.id];
+      if (submit) c.submitted = true;
+      var sig = checkSig(c);
+      if (!submit && sig === c.saved) return;
+      saveCheck(it.id, c.submitted, sig);
+    }
+    function saveCheck(id, submitted, sig) {
+      var c = checks[id];
+      c.status = "Saving...";
+      refreshCheckRow(id);
+      var m = Object.keys(c.marks).map(function (k) { return k + ":" + (c.marks[k] ? 1 : 0); }).join(",");
+      callApi("action=check&id=" + encodeURIComponent(id) + "&st=" + (submitted ? "S" : "D") +
+        "&m=" + encodeURIComponent(m), LOAD_TIMEOUT_MS, function (res) {
+          if (res.success && res.check) {
+            c.saved = sig;
+            c.status = (res.check.submitted ? "Submitted " : "Draft saved ") + res.check.at;
+          } else {
+            c.status = "Save failed: " + (res.message || res.title || "Unknown error") + " Open the checklist and close it to try again.";
+          }
+          refreshCheckRow(id);
+        });
     }
 
     // ---------- Confirm ----------
@@ -1423,7 +1616,9 @@
 
     // ---------- Init ----------
     (function init() {
-      $("approveAllBtn").addEventListener("click", approveAll);
+      // $("approveAllBtn").addEventListener("click", approveAll);
+      $("checkCloseBtn").addEventListener("click", function () { closeCheck(false); });
+      $("checkSubmitBtn").addEventListener("click", function () { closeCheck(true); });
       // $("toggleAllBtn").addEventListener("click", function () { toggleCards(); });   // wired in ensureToggleAllBtn()
       $("reviewBtn").addEventListener("click", openConfirm);
       $("cancelBtn").addEventListener("click", closeConfirm);
@@ -1431,6 +1626,7 @@
       $("backBtn").addEventListener("click", load);
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape" && $("confirmModal").classList.contains("open")) closeConfirm();
+        if (e.key === "Escape" && $("checkModal").classList.contains("open")) closeCheck(false);
       });
       load();
     })();
