@@ -889,7 +889,7 @@
       </div>
     </div>
   </div>
-  
+
   <script>
     // UPDATE THIS to the Tech Review Apps Script deployment URL (/exec).
     var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz50CyFp7_A2fWJkc7Ozt6hu1P_NtpawArC-xUhF23vkKSl601wZxFXbcLlUoXK0WbzrQ/exec";
@@ -1151,6 +1151,7 @@
       data = res;
       choices = {};
       collapsed = {};
+      initChecks();
       $("techName").textContent = res.tech;
       $("weekOf").textContent = res.weekOfText;
       $("weekOfBox").classList.remove("hidden");
@@ -1422,7 +1423,7 @@
       // $("approveAllBtn").disabled = busy ||
       //   available().filter(function (it) { return it.techApproved === NOT_YET; }).length === 0;
       //$("approveAllBtn").disabled = busy ||
-        //available().filter(function (it) { return !it.mine && it.techApproved !== ISSUE; }).length === 0;
+      //available().filter(function (it) { return !it.mine && it.techApproved !== ISSUE; }).length === 0;
       updateCounts();
     }
     // Approve All: Not Yet items only (Issue items are not changed)
@@ -1458,7 +1459,16 @@
       return CHECKLISTS[p] || CHECK_DEFAULT;
     }
     function checkRow(it) {
+      // var c = checks[it.id];
       var c = checks[it.id];
+      if (!c) {   // safety: build the state if initChecks() did not
+        var s0 = it.check;
+        c = checks[it.id] = { marks: {}, submitted: !!(s0 && s0.submitted), saved: "", status: "" };
+        if (s0) {
+          Object.keys(s0.marks || {}).forEach(function (k) { c.marks[k] = !!s0.marks[k]; });
+          c.status = (s0.submitted ? "Submitted " : "Draft saved ") + s0.at;
+        }
+      }
       var row = el("div", "check-row");
       var b = el("button", "btn btn-outline check-btn" + (c.submitted ? " check-done" : ""), "Checklist");
       b.type = "button";
